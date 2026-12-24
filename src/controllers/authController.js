@@ -10,23 +10,22 @@ export const signup = async (req, res) => {
       user,
     });
   } catch (err) {
-    return res.status(400).json({ 
-      success: false, 
-      message: err.message 
+    const isDuplicate = err.message?.includes("already registered");
+    return res.status(isDuplicate ? 409 : 400).json({
+      success: false,
+      message: err.message,
     });
   }
 };
 
-
 export const login = async (req, res) => {
   try {
-    console.log("Login request body:", req.body);
-    const { identifier, password } = req.body; // identifier = email or phone
+    const { identifier, password } = req.body;
 
     if (!identifier || !password) {
       return res.status(400).json({
         success: false,
-        message: "identifier and password are required",
+        message: "Email/phone and password are required",
       });
     }
 
@@ -37,8 +36,10 @@ export const login = async (req, res) => {
       message: "Login successful",
       user,
     });
-
   } catch (err) {
-    return res.status(400).json({ success: false, message: err.message });
+    return res.status(401).json({
+      success: false,
+      message: err.message,
+    });
   }
 };

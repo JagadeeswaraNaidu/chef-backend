@@ -1,13 +1,18 @@
-import http from 'http';
-import app from './app.js';
+import "dotenv/config";
+import http from "http";
+import app from "./app.js";
+import connectDB from "./config/db.js";
 
-// Choose port
 const PORT = process.env.PORT || 5000;
 
-// Create server
-const server = http.createServer(app);
+const startServer = async () => {
+  await connectDB();
 
-// Start listening
-server.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+  const server = http.createServer(app);
+
+  server.listen(PORT, () => {
+    console.log(`Server running on http://localhost:${PORT}`);
+  });
+};
+
+startServer();
